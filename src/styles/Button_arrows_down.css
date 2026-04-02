@@ -1,0 +1,114 @@
+.btn-1 {
+    --color-text: #ffffff;
+    --color-background: #00d8d6;
+    --color-outline: #fc5c7d;
+}
+
+.btn-1 .btn-1-content {
+    text-decoration: none;
+    font-weight: 400;
+    color: var(--color-text);
+    background: black;
+    transition: 1s;
+    box-shadow: 0 0 2px 0 var(--color-outline);
+}
+
+.btn-1 .btn-1-content:hover,
+.btn-1 .btn-1-content:focus {
+    transition: 0.5s;
+    -webkit-animation: btn-content 1s;
+    animation: btn-content 1s;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    box-shadow: 0 0 4px 0 var(--color-outline);
+}
+
+/* Position the icon-arrow for animations */
+.icon-arrow {
+    position: relative;
+    height: 40px;
+}
+
+/* SVG animations */
+@keyframes arrow_cycle {
+    0% {
+        stroke: white;
+    }
+    50% {
+        stroke: var(--color-outline);
+    }
+    100% {
+        stroke: white;
+    }
+}
+
+/* Arrow animations */
+.icon-arrow .arrow {
+    position: absolute;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.icon-arrow .arrow-main {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0%);
+    transition: transform 0.6s ease;
+}
+
+.icon-arrow .arrow-second {
+    transform: translateY(30%);
+    transition: transform 0.5s ease;
+}
+
+.icon-arrow .arrow-third {
+    transform: translateY(60%);
+    transition: transform 0.4s ease;
+}
+
+.btn-1:hover .arrow-main {
+    transform: translateY(-6px);
+    animation: arrow_cycle 1s infinite 0.2s;
+}
+
+.btn-1:hover .arrow-second {
+    opacity: 1;
+    transform: translateY(0px);
+    animation: arrow_cycle 1s infinite 0.4s;
+}
+
+.btn-1:hover .arrow-third {
+    opacity: 1;
+    transform: translateY(6px);
+    animation: arrow_cycle 1s infinite 0.6s;
+}
+
+/* Button animations */
+@-webkit-keyframes btn-content {
+    0% {
+        outline: 2px solid var(--color-background);
+    }
+}
+
+@keyframes btn-content {
+    0% {
+        outline: 2px solid var(--color-outline);
+    }
+}
+
+/* ========================================
+   CUSTOM CURSOR OVERRIDE FOR BUTTON
+   ======================================== */
+/* Ensure custom cursor works on this button component */
+.btn-1,
+.btn-1 *,
+a[class*="cursor-pointer"],
+.cursor-pointer {
+    cursor: var(--cursor-pointer-image, url('/cursor.png')) var(--cursor-pointer-hotspot-x, 16) var(--cursor-pointer-hotspot-y, 16), pointer !important;
+}
+
+.btn-1:hover,
+.btn-1:hover * {
+    cursor: var(--cursor-pointer-image, url('/cursor.png')) var(--cursor-pointer-hotspot-x, 16) var(--cursor-pointer-hotspot-y, 16), pointer !important;
+}
+  

@@ -1,0 +1,136 @@
+/* Floating Navbar */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: #ffffff;
+  z-index: 1000;
+  max-width: 800px;
+  width: 90%;
+  transition: all 0.3s ease;
+  cursor: var(--cursor-pointer-image) var(--cursor-pointer-hotspot-x, 12) var(--cursor-pointer-hotspot-y, 12), pointer;
+}
+
+.navbar:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateX(-50%) scale(1.02);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #00fff7;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li { 
+  list-style: none; 
+}
+
+.nav-links a {
+  display: block;
+  cursor: var(--cursor-pointer-image) var(--cursor-pointer-hotspot-x, 12) var(--cursor-pointer-hotspot-y, 12), pointer;
+  font-weight: 500;
+  color: #f0f0f0;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+.nav-links a:hover, .nav-links a:focus-visible {
+  color: #00d8d6;
+  background: rgba(0, 216, 214, 0.1);
+  outline: none;
+}
+
+/* Hamburger Menu Button */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Design for Navbar */
+@media (max-width: 1024px) {
+  .navbar {
+    width: 95%;
+    padding: 0.8rem 1.5rem;
+    justify-content: space-between;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    width: 95%;
+    padding: 0.6rem 1.5rem;
+    top: 15px;
+  }
+  
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .logo img {
+    height: 32px !important;
+    width: 48px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    top: 10px;
+    padding: 0.5rem 1rem;
+    width: 95%;
+  }
+  
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .logo img {
+    height: 28px !important;
+    width: 42px !important;
+    margin-right: 0.5rem !important;
+  }
+}

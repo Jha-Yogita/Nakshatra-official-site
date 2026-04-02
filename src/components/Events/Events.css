@@ -1,0 +1,42 @@
+#events {
+  /* This creates the "Deep Space" background texture */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 80%),
+    linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+}
+
+/* Custom Scrollbar for the entire site (Add to index.css if not there) */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fff;
+}
+
+/* Texture for the expanded card info area */
+.bg-black {
+  background-color: #000;
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+}
+/* Custom scrollbar hiding for the horizontal gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Perspective for 3D effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
