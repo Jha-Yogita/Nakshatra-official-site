@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 import { useSheetData } from '../../hooks/useSheetData';
 import { SHEET_URLS } from '../../config/sheets';
@@ -7,6 +7,8 @@ import { SHEET_URLS } from '../../config/sheets';
 const Team = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const { data: teamMembers, loading, error } = useSheetData(SHEET_URLS.team);
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % teamMembers.length);
@@ -16,10 +18,10 @@ const Team = () => {
   };
 
   useEffect(() => {
-    if (teamMembers.length === 0) return;
+    if (teamMembers.length === 0 || !isInView) return;
     const interval = setInterval(handleNext, 6000);
     return () => clearInterval(interval);
-  }, [activeIndex, teamMembers]);
+  }, [activeIndex, teamMembers, isInView]);
 
   if (loading) return (
     <section id="team" className="relative bg-black min-h-screen flex items-center justify-center">
@@ -36,7 +38,7 @@ const Team = () => {
   const member = teamMembers[activeIndex];
 
   return (
-    <section id="team" className="relative bg-black py-24 px-6 min-h-screen flex flex-col justify-center overflow-hidden">
+    <section ref={containerRef} id="team" className="relative bg-black py-24 px-6 min-h-screen flex flex-col justify-center overflow-hidden">
       
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
 

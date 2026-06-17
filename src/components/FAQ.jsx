@@ -19,8 +19,9 @@ const FAQItem = ({ faq, isOpen, onClick, index }) => {
       onMouseMove={handleMouseMove}
       initial={{ opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: index * 0.1, duration: 0.6 }}
-      className="group relative border border-white/10 bg-white/[0.01] transition-all duration-500 hover:border-white/30 mb-4 overflow-hidden"
+      className="group relative border border-white/10 bg-white/[0.01] transition-all duration-500 hover:border-white/30 mb-3 overflow-hidden"
     >
       {/* Mouse Glow Effect */}
       <div 
@@ -32,13 +33,13 @@ const FAQItem = ({ faq, isOpen, onClick, index }) => {
 
       {/* Accordion Trigger */}
       <button
-        className="relative z-10 w-full p-8 flex justify-between items-center text-left"
+        className="relative z-10 w-full p-4 md:p-5 flex justify-between items-center text-left"
         onClick={onClick}
       >
-        <span className="font-orbitron text-sm md:text-base text-white/70 group-hover:text-white transition-colors uppercase tracking-[0.3em]">
-          <span className="text-white/20 mr-4">0{index + 1}</span>
-          {faq.question}
-        </span>
+        <div className="flex items-start font-orbitron text-sm md:text-base text-white/70 group-hover:text-white transition-colors uppercase tracking-[0.3em] pr-4">
+          <span className="text-white/20 mr-4 shrink-0">0{index + 1}</span>
+          <span>{faq.question}</span>
+        </div>
         <motion.span 
           animate={{ rotate: isOpen ? 45 : 0 }}
           className="text-white/40 text-2xl font-light font-orbitron"
@@ -56,8 +57,8 @@ const FAQItem = ({ faq, isOpen, onClick, index }) => {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="relative z-10 px-8 pb-8 ml-12 border-l border-white/10">
-              <p className="text-gray-400 font-rajdhani text-sm md:text-lg leading-relaxed uppercase tracking-[0.2em]">
+            <div className="relative z-10 px-5 pb-5 ml-8 border-l border-white/10">
+              <p className="text-gray-400 font-rajdhani text-sm md:text-base leading-relaxed tracking-[0.2em]">
                 {faq.answer}
               </p>
             </div>
@@ -109,23 +110,25 @@ export default function FAQ() {
         <FloatingEquations />
       </div>
 
-      <div className="relative z-10 max-w-5xl w-full">
+      <div className="relative z-10 max-w-3xl w-full">
         
         {/* HEADER: Matches 'ABOUT US' Style */}
         <div className="mb-24 text-center">
           <motion.h2 
-            initial={{ opacity: 0, scale: 1.5, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            initial={{ opacity: 0, scale: 1.2 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1.2 }}
             className="text-5xl md:text-8xl font-bold font-orbitron uppercase tracking-tighter"
           >
             F.A.<span className="text-white/20">Q</span>
           </motion.h2>
           <motion.div 
-            initial={{ width: 0 }}
-            whileInView={{ width: "180px" }}
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
             transition={{ delay: 0.5, duration: 1 }}
-            className="h-[1px] bg-white/40 mt-4 mx-auto"
+            className="w-[180px] h-[1px] bg-white/40 mt-4 mx-auto origin-center"
           />
         </div>
 

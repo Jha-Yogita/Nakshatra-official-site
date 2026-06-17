@@ -133,7 +133,7 @@ function TunnelScene({ onComplete }) {
 }
 
 const DataBlackHole = ({ onComplete }) => (
-  <div style={{ width: '100vw', height: '100vh', background: '#000' }}>
+  <div style={{ width: '100%', height: '100vh', background: '#000' }}>
     <Canvas camera={{ position: [0, 0, 1], fov: 60 }} gl={{ antialias: true }}>
       <TunnelScene onComplete={onComplete} />
     </Canvas>

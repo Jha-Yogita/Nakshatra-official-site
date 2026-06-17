@@ -1,15 +1,10 @@
-import React, { useEffect, useRef, useState, useId, createContext } from "react";
+import React, { useEffect, useRef, useState, useId } from "react";
 // Import icons individually to avoid potential tree-shaking/path issues
 import { IconArrowNarrowLeft, IconArrowNarrowRight, IconX } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useOutsideClick } from "../../hooks/use-outside-click"; // Adjusted path - check if this is correct
 import useEventDetails from '../../customHooks/useEventDetails';
 import { useNavigate } from 'react-router-dom';
-
-export const CarouselContext = createContext({
-  onCardClose: () => {},
-  currentIndex: 0,
-});
 
 export default function Events() {
   const { recentEvents } = useEventDetails();
@@ -27,13 +22,13 @@ export default function Events() {
   return (
     <div id="events" className="w-full h-full py-20 bg-black">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-5xl md:text-8xl font-bold font-orbitron text-white uppercase tracking-tighter mb-10">
+        <h2 className="text-5xl md:text-8xl font-bold font-orbitron text-white uppercase tracking-tighter mb-2 md:mb-4">
           Recent <span className="text-white/20">Events</span>
         </h2>
       </div>
       <Carousel items={cards} />
       
-      <div className="flex justify-center mt-10">
+      <div className="flex justify-center mt-6">
          <button 
            onClick={() => navigate('/all-events')}
            className="px-8 py-4 bg-transparent border border-white/20 text-white font-orbitron text-[10px] tracking-[0.4em] uppercase hover:bg-white hover:text-black transition-all duration-500"
@@ -59,10 +54,9 @@ const Carousel = ({ items }) => {
   };
 
   return (
-    <CarouselContext.Provider value={{ onCardClose: () => {} }}>
       <div className="relative w-full">
         <div
-          className="flex w-full overflow-x-scroll overscroll-x-auto py-10 md:py-20 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex w-full overflow-x-scroll overscroll-x-auto pt-4 pb-6 md:pt-8 md:pb-10 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           ref={carouselRef}
           onScroll={checkScrollability}
         >
@@ -71,6 +65,7 @@ const Carousel = ({ items }) => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 key={"card" + index}
                 className="last:pr-[5%] md:last:pr-[33%] rounded-3xl"
@@ -97,7 +92,6 @@ const Carousel = ({ items }) => {
           </button>
         </div>
       </div>
-    </CarouselContext.Provider>
   );
 };
 
@@ -142,7 +136,7 @@ const Card = ({ card, index }) => {
       <motion.button
         layoutId={`card-${card.title}-${id}`}
         onClick={() => setOpen(true)}
-        className="rounded-[2rem] bg-zinc-900 h-80 w-64 md:h-[38rem] md:w-[28rem] overflow-hidden flex flex-col items-start justify-start relative z-10 group"
+        className="rounded-[2rem] bg-zinc-900 h-72 w-56 md:h-[30rem] md:w-[22rem] overflow-hidden flex flex-col items-start justify-start relative z-10 group"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent z-30 pointer-events-none" />
         <div className="relative z-40 p-8">

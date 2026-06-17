@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import 'katex/dist/katex.min.css'; // MANDATORY: Imports the font styles
+import 'katex/dist/katex.min.css';
 import { InlineMath } from 'react-katex';
 
-// Real LaTeX strings. Note the double backslashes (\\) are required in JS strings.
 const mathEquations = [
   "\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}",
   "e^{i\\pi} + 1 = 0",
@@ -32,45 +30,57 @@ export const FloatingEquations = () => {
   useEffect(() => {
     const newItems = Array.from({ length: 30 }).map((_, i) => ({
       id: i,
-      // Pick a random equation
       latex: mathEquations[Math.floor(Math.random() * mathEquations.length)],
       left: Math.random() * 100, 
-      duration: 20 + Math.random() * 15, // Slower, heavier feel
+      duration: 20 + Math.random() * 15,
       delay: Math.random() * -30,
-      fontSize: 1 + Math.random() * 1.5, // Rem sizes
-      opacity: 0.2 + Math.random() * 0.3
+      fontSize: 1 + Math.random() * 1.5,
+      opacity: 0.2 + Math.random() * 0.3,
+      rotate: Math.random() * 10 - 5
     }));
     setItems(newItems);
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none">
-      {items.map((item) => (
-        <motion.div
-          key={item.id}
-          // Added 'text-cyan-200' which KaTeX will inherit via currentColor
-          className="absolute text-cyan-200/40 drop-shadow-[0_0_8px_rgba(0,255,247,0.2)]"
-          style={{ 
-            left: `${item.left}%`,
-            fontSize: `${item.fontSize}rem`,
-          }}
-          initial={{ y: "110vh", opacity: 0 }}
-          animate={{
-            y: "-20vh",
-            opacity: [0, item.opacity, item.opacity, 0],
-            rotate: [0, Math.random() * 10 - 5] // Slight tilt
-          }}
-          transition={{
-            duration: item.duration,
-            repeat: Infinity,
-            ease: "linear",
-            delay: item.delay
-          }}
-        >
-          {/* This component renders the LaTeX */}
-          <InlineMath math={item.latex} />
-        </motion.div>
-      ))}
-    </div>
+    <>
+      <style>
+        {`
+          @keyframes floatUpNative {
+            0% {
+              transform: translateY(110vh) rotate(0deg);
+              opacity: 0;
+            }
+            10% {
+              opacity: var(--target-opacity);
+            }
+            90% {
+              opacity: var(--target-opacity);
+            }
+            100% {
+              transform: translateY(-20vh) rotate(var(--target-rotate));
+              opacity: 0;
+            }
+          }
+        `}
+      </style>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none">
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className="absolute text-cyan-200/40 drop-shadow-[0_0_8px_rgba(0,255,247,0.2)]"
+            style={{ 
+              left: `${item.left}%`,
+              fontSize: `${item.fontSize}rem`,
+              animation: `floatUpNative ${item.duration}s linear ${item.delay}s infinite`,
+              '--target-opacity': item.opacity,
+              '--target-rotate': `${item.rotate}deg`,
+              willChange: 'transform, opacity'
+            }}
+          >
+            <InlineMath math={item.latex} />
+          </div>
+        ))}
+      </div>
+    </>
   );
 };

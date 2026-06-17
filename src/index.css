@@ -58,6 +58,7 @@ html, body {
   color: #fff;
   scroll-behavior: smooth;
   user-select: none;
+  overflow-x: hidden;
   /* Root level cursor application */
   cursor: var(--cursor-default);
 }
@@ -69,8 +70,6 @@ a,
 button, 
 [role="button"], 
 input[type="submit"], 
-.nav-link, 
-.clickable,
 .btn-cosmic {
   cursor: var(--cursor-pointer) !important;
 }
@@ -110,16 +109,4 @@ p, span, h1, h2, h3, h4, h5, h6, li, label {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) #000;
 }
-
-/* ========================================
-   UTILITY ANIMATIONS
-   ======================================== */
-@keyframes meteor {
-  0% { transform: rotate(215deg) translateX(0); opacity: 0.8; }
-  100% { transform: rotate(215deg) translateX(-600px); opacity: 0; }
-}
-
-.animate-meteor {
-  animation: meteor linear infinite;
-  background: linear-gradient(to right, #fff, transparent);
-}
+

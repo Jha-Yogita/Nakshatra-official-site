@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AnimatePresence, motion } from "framer-motion";
 import './App.css'
@@ -15,6 +15,10 @@ import DataBlackHole from "./components/DataBlackHole.jsx";
 import Alumni from "./components/Alumni/Alumni.jsx";
 
 function HomePage() {
+  useEffect(() => {
+    document.title = "Nakshatra | NSUT";
+  }, []);
+
   return (
     <>
       <Navbar />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useSheetData } from '../../hooks/useSheetData';
 import { SHEET_URLS } from '../../config/sheets';
@@ -8,6 +8,10 @@ import Footer from '../Footer';
 const FALLBACK_IMAGE = "https://res.cloudinary.com/dblbthshx/image/upload/v1/samples/people/smiling-man";
 
 const Alumni = () => {
+  useEffect(() => {
+    document.title = "Alumni | Nakshatra NSUT";
+  }, []);
+
   const { data: rawAlumni, loading, error } = useSheetData(SHEET_URLS.alumni);
   const [activeYear, setActiveYear] = useState(null);
 

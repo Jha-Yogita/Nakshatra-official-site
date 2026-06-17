@@ -35,7 +35,11 @@ const CalculusGraph = () => {
       ctx.stroke();
     };
 
+    let animId;
+    let isVisible = false;
+
     const animate = () => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, width, height);
 
       const gridPoints = [];
@@ -44,18 +48,14 @@ const CalculusGraph = () => {
       for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
           const x = (j - cols / 2) * spacing;
-          const z = (i - rows / 2) * spacing; // This is Z in 3D world, effectively depth
+          const z = (i - rows / 2) * spacing; 
           
-          // The Function: y = f(x, z, t)
-          // Combining sine waves for a fluid mathematical surface
           const distance = Math.sqrt(x * x + z * z);
           const y = Math.sin(distance * 0.03 - time) * 30 + Math.cos(x * 0.05 + time) * 15;
 
-          // Rotate slightly for better view
-          // Rotation around X axis to look from top-ish
           const angleX = 0.4; 
           const yRot = y * Math.cos(angleX) - z * Math.sin(angleX);
-          const zRot = y * Math.sin(angleX) + z * Math.cos(angleX) + 200; // +200 pushes it back
+          const zRot = y * Math.sin(angleX) + z * Math.cos(angleX) + 200; 
 
           const proj = project(x, yRot, zRot);
           gridPoints.push({ x, y: yRot, z: zRot, px: proj.x, py: proj.y });
@@ -70,18 +70,15 @@ const CalculusGraph = () => {
           const idx = i * cols + j;
           const p = gridPoints[idx];
 
-          // Fade out edges
           const alpha = Math.max(0, 0.6 - (Math.abs(j - cols/2) / (cols/2)) * 0.6 - (Math.abs(i - rows/2) / (rows/2)) * 0.4);
           
           if (alpha <= 0.01) continue;
 
-          // Connect horizontally
           if (j < cols - 1) {
             const pRight = gridPoints[idx + 1];
             drawLine(p.px, p.py, pRight.px, pRight.py, alpha);
           }
 
-          // Connect vertically (depth-wise)
           if (i < rows - 1) {
             const pDown = gridPoints[idx + cols];
             drawLine(p.px, p.py, pDown.px, pDown.py, alpha);
@@ -90,10 +87,20 @@ const CalculusGraph = () => {
       }
 
       time += 0.02;
-      requestAnimationFrame(animate);
+      animId = requestAnimationFrame(animate);
     };
 
-    const animId = requestAnimationFrame(animate);
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        if (!isVisible) {
+          isVisible = true;
+          animate();
+        }
+      } else {
+        isVisible = false;
+      }
+    });
+    observer.observe(canvas);
 
     const handleResize = () => {
       if (canvas && canvas.parentElement) {
@@ -104,6 +111,7 @@ const CalculusGraph = () => {
     window.addEventListener('resize', handleResize);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
     };

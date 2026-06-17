@@ -1,4 +1,4 @@
-import React, { useState, useRef, useId } from 'react';
+import React, { useState, useRef, useId, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useInView } from 'framer-motion';
 import { IconRocket, IconTargetArrow, IconNavigation } from '@tabler/icons-react';
 import useEventDetails from '../../customHooks/useEventDetails';
@@ -6,6 +6,10 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 
 const AllEvents = () => {
+  useEffect(() => {
+    document.title = "Events | Nakshatra NSUT";
+  }, []);
+
   const eventDetails = useEventDetails();
   const years = Object.keys(eventDetails.allEvents).sort((a, b) => b - a);
   const [activeEvent, setActiveEvent] = useState(null);
@@ -68,6 +72,7 @@ const AllEvents = () => {
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             className="text-8xl md:text-[12rem] font-audiowide uppercase tracking-tighter leading-none italic"
           >
             EVENTS
@@ -94,9 +99,10 @@ const AllEvents = () => {
                 <motion.div 
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.5 }}
                   className="bg-cyan-500 w-3 h-3 rounded-full shadow-[0_0_20px_cyan]"
                 />
-                <div className="mt-6 bg-black border border-white/20 px-12 py-4 backdrop-blur-md">
+                <div className="mt-6 bg-black border border-white/20 px-12 py-4">
                    <span className="font-orbitron text-lg font-bold tracking-[0.8em] text-white uppercase italic">{year}</span>
                 </div>
             </div>
